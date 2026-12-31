@@ -29,3 +29,7 @@ Thumbs.db
 /database/*.sqlite*
 /storage/app/cadangan
 /php
+.wrangler
+.dev.vars
+.dev.vars.*
+worker-configuration.d.ts

@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "werehouse-workshopgpa",
+  "main": "cloudflare/src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "cloudflare/public" },
+  // Semua data gudang ada di satu Durable Object berdatabase SQLite.
+  "durable_objects": { "bindings": [{ "name": "GUDANG", "class_name": "Gudang" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Gudang"] }],
+  // DASAR_HITUNG: kolom Excel untuk menghitung stok, "qty" atau "transaksi". Setelah diganti, impor ulang Excel.
+  "vars": { "WORKSHOP": "MTC Workshop", "DASAR_HITUNG": "qty" },
+  "observability": { "enabled": true }
+}

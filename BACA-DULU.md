@@ -1,5 +1,7 @@
 # Gudang GPA (Laravel)
 
+Versi yang berjalan di Cloudflare ada di folder `cloudflare/`; lihat `cloudflare/README.md`. Panduan di bawah ini untuk versi Laravel.
+
 ## Menjalankan di Windows
 
 1. Siapkan PHP 8.3 atau lebih baru. Dari https://windows.php.net/download/, unduh Zip di bagian **PHP 8.4, VS17 x64 Non Thread Safe**, lalu ekstrak isinya ke folder bernama `php` di samping `jalankan.bat` (sehingga ada `php\php.exe`). Bila PHP sudah terpasang di komputer, langkah ini dilewati.
