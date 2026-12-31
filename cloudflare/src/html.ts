@@ -21,7 +21,7 @@ export const ikon = (n: string) => html`<svg class="i" viewBox="0 0 24 24" aria-
 export const kepala = (i: string, judul: string, ket: string, aksi: unknown = '') =>
   html`<div class="kepala"><span class="kotak-ikon">${ikon(i)}</span><div><h1>${judul}</h1><p>${ket}</p></div><div class="aksi">${aksi}</div></div>`;
 export const lencana = (s: string) => html`<span class="lencana ${s}">${STATUS[s]}</span>`;
-export const logo = html`<div class="logo"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3C9 3 4 9 4 15c0 2 .6 3.600 1.500 5C7 14 11 10 16 8c-4 3-7 7-8.500 12.500C15 22 21 16 21 3z"/></svg>GPA</b><small>Global Papua Abadi</small></div>`;
+export const logo = html`<div class="logo"><img src="/aset/logo.png" width="720" height="163" alt="Merauke Sugar Group"><small>Global Papua Abadi<br>Gudang Sparepart</small></div>`;
 export const saran = (id: string, v: string[]) => html`<datalist id="l-${id}">${v.map(x => html`<option value="${x}">`)}</datalist>`;
 export const pilih = (nama: string, label: string, v: string[], semua: string, kini: string) =>
   html`<select name="${nama}" aria-label="${label}"><option value="">${semua}</option>${v.map(x => html`<option${x === kini && html` selected`}>${x}</option>`)}</select>`;

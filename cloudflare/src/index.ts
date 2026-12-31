@@ -64,7 +64,7 @@ export class Gudang extends DurableObject<Lingkungan> {
       j = pesan('Terjadi kesalahan', 500, 'Coba lagi. Bila terus terjadi, hubungi admin.');
     }
     const h = new Headers(j.headers);
-    h.set('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
+    h.set('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
     h.set('X-Content-Type-Options', 'nosniff');
     h.set('Referrer-Policy', 'same-origin');
     h.set('Cache-Control', 'private, no-store');

@@ -23,7 +23,7 @@ const kosongkan = (v: unknown) => v || '-';
 
 const pesan = (k: { ok: string; salah: string }) => html`${k.ok && html`<p class="pesan ok" role="status">${k.ok}</p>`}${k.salah && html`<p class="pesan salah" role="alert">${k.salah}</p>`}`;
 const kepalaHtml = (judul: string, js = false) => html`<!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${judul} - Gudang GPA</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/aset/gaya.css">${js && html`<script src="/aset/gudang.js" defer></script><script src="/aset/impor.js" type="module"></script>`}</head>`;
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${judul} - Gudang GPA</title><meta name="theme-color" content="#0a2e1f"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/aset/ikon-180.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/aset/gaya.css">${js && html`<script src="/aset/gudang.js" defer></script><script src="/aset/impor.js" type="module"></script>`}</head>`;
 
 export function tamu(judul: string, isi: Aman, k = { ok: '', salah: '' }): Aman {
   return html`${kepalaHtml(judul)}<body class="masuk"><main>${logo}${pesan(k)}${isi}</main></body></html>`;
@@ -99,15 +99,15 @@ export function dashboard(k: Kini): Aman {
     const nBeda = beda(db).filter(r => r.excel !== r.hitung).length, kini = bulan.at(-1) ?? { b: '2000-01', nama: '-', masuk: 0, keluar: 0 }, akhir = sampai(db);
     const persen = total || 1, maks = Math.max(1, ...bulan.flatMap(b => [b.masuk, b.keluar])), warna = { aman: '#16a34a', order: '#f59e0b', habis: '#dc2626', minus: '#475569' };
     let o = 0;
-    return html`<h1 class="sr">Dashboard Gudang</h1>
+    return html`${kepala('grafik', 'Dashboard Gudang', 'Ringkasan stok dan transaksi sparepart')}
 <section class="kpi">${[['biru', 'kotak', 'Total Item', total, ''], ['hijau', 'ok', 'Stok Aman', status.aman ?? 0, 'aman'], ['oranye', 'jam', 'Perlu Order', status.order ?? 0, 'order'], ['merah', 'cek', 'Habis', status.habis ?? 0, 'habis']].map(([w, n, judul, nilai, s]) =>
   html`<a class="${w}" href="/stok${s && `?status=${s}`}"><span>${ikon(n as string)}</span><div>${judul}<strong>${angka(nilai)}</strong>${s && html`<em>${angka((nilai as number) / persen * 100, 1)}%</em>`}</div></a>`)}</section>
-<section class="angka"><a href="/bppb?dari=${kini.b}-01"><small>Barang keluar ${kini.nama}</small><strong>${angka(kini.keluar)}</strong>transaksi s.d. ${tanggal(akhir)}</a>
+<section class="angka warna"><a href="/bppb?dari=${kini.b}-01"><small>Barang keluar ${kini.nama}</small><strong>${angka(kini.keluar)}</strong>transaksi s.d. ${tanggal(akhir)}</a>
 <a href="/masuk?dari=${kini.b}-01"><small>Barang masuk ${kini.nama}</small><strong>${angka(kini.masuk)}</strong>transaksi s.d. ${tanggal(akhir)}</a>
 <div><small>Belum keluar sejak ${bulan[0]?.nama ?? '-'}</small><strong>${angka(diam)}</strong>item masih ada stok</div>
 <a href="/cek"><small>Perlu dicek</small><strong class="m">${angka(nBeda + (status.minus ?? 0))}</strong>${angka(nBeda)} beda dengan Excel, ${status.minus ?? 0} minus</a></section>
-<section class="grid tiga"><div class="kartu"><h2>Transaksi per bulan</h2><p class="legenda"><i style="background:#1d6ff2"></i>Masuk <i style="background:#e8710a"></i>Keluar</p>
-<div class="batang">${bulan.map(b => html`<div title="${b.nama}: ${angka(b.masuk)} masuk, ${angka(b.keluar)} keluar"><div class="pasang"><i style="height:${b.masuk / maks * 100}%;background:#1d6ff2"><span>${angka(b.masuk)}</span></i><i style="height:${b.keluar / maks * 100}%;background:#e8710a"><span>${angka(b.keluar)}</span></i></div>${b.nama}</div>`)}</div>
+<section class="grid tiga"><div class="kartu"><h2>Transaksi per bulan</h2><p class="legenda"><i style="background:#2563c9"></i>Masuk <i style="background:#e8710a"></i>Keluar</p>
+<div class="batang">${bulan.map(b => html`<div title="${b.nama}: ${angka(b.masuk)} masuk, ${angka(b.keluar)} keluar"><div class="pasang"><i style="height:${b.masuk / maks * 100}%;background:#2563c9"><span>${angka(b.masuk)}</span></i><i style="height:${b.keluar / maks * 100}%;background:#e8710a"><span>${angka(b.keluar)}</span></i></div>${b.nama}</div>`)}</div>
 <p class="ket">Stok opname awal tidak dihitung sebagai barang masuk. ${akhir && `${kini.nama} baru sampai tanggal ${Number(akhir.slice(8))}.`}</p></div>
 <div class="kartu"><h2>Status stok</h2><div class="donat"><svg viewBox="0 0 120 120" role="img" aria-label="Status stok seluruh item">${Object.entries(warna).map(([s, w]) => {
       const v = (status[s] ?? 0) / persen * 100, mulai = o;
@@ -224,7 +224,7 @@ export function cetakBppb(k: Kini, id: number): Aman | null {
   if (!h) return null;
   const rows = k.db.q('SELECT t.qty, b.nama, b.kode, b.satuan, b.lokasi FROM transaksi t JOIN barang b ON b.id = t.barang_id WHERE t.bppb_id = ? ORDER BY t.id', id);
   return dasar(k, h.nomor, html`<div class="aksi layar"><button class="tombol utama" id="cetak">Cetak</button><a class="tombol" href="/bppb">Kembali</a>${!h.batal && bisaCatat(k.user) && html`<form method="post" action="/bppb/${id}/batal" data-tanya="Batalkan BPPB ini? Stoknya akan dikembalikan."><button class="tombol">Batalkan</button></form>`}</div>
-<article class="kertas"><header><div><b>GLOBAL PAPUA ABADI</b><br>Gudang Sparepart, ${k.env.WORKSHOP}</div><div><h1>BPPB</h1><span class="mono">${h.nomor}</span></div></header>${h.batal ? html`<p class="pesan salah">DIBATALKAN</p>` : ''}
+<article class="kertas"><header><div><img src="/aset/logo.png" width="720" height="163" alt="Merauke Sugar Group"><b>GLOBAL PAPUA ABADI</b><br>Gudang Sparepart, ${k.env.WORKSHOP}</div><div><h1>BPPB</h1><span class="mono">${h.nomor}</span></div></header>${h.batal ? html`<p class="pesan salah">DIBATALKAN</p>` : ''}
 <dl><dt>Tanggal</dt><dd>${tanggal(h.tanggal)}</dd><dt>Unit</dt><dd>${kosongkan(h.unit)}</dd><dt>Devisi</dt><dd>${kosongkan(h.devisi)}</dd><dt>Keperluan</dt><dd>${h.keperluan}</dd></dl>
 <table><thead><tr><th>No</th><th>Kode</th><th>Nama barang</th><th>Lokasi</th><th class="k">Qty</th><th>Sat.</th></tr></thead><tbody>${rows.map((r, i) => html`<tr><td>${i + 1}</td><td class="mono">${kosongkan(r.kode)}</td><td>${r.nama}</td><td>${kosongkan(r.lokasi)}</td><td class="k">${angka(r.qty)}</td><td>${r.satuan}</td></tr>`)}</tbody></table>
 <div class="ttd"><div>Penerima<span>${h.penerima}</span></div><div>Storeman<span>${h.storeman}</span></div><div>Disetujui<span></span></div></div></article>
