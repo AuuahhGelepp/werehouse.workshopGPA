@@ -3,6 +3,8 @@
   "name": "werehouse-workshopgpa",
   "main": "cloudflare/src/index.ts",
   "compatibility_date": "2026-12-01",
+  // Alamat publik https://<nama>.<akun>.workers.dev
+  "workers_dev": true,
   "assets": { "directory": "cloudflare/public" },
   // Semua data gudang ada di satu Durable Object berdatabase SQLite.
   "durable_objects": { "bindings": [{ "name": "GUDANG", "class_name": "Gudang" }] },
