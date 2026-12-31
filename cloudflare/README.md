@@ -1,6 +1,6 @@
 # Gudang GPA di Cloudflare
 
-Versi aplikasi gudang yang berjalan sepenuhnya di Cloudflare Workers. Halaman, peran, dan aturan stoknya sama dengan versi Laravel di folder utama. Data tersimpan di satu Durable Object berdatabase SQLite.
+Versi aplikasi gudang yang berjalan sepenuhnya di Cloudflare Workers. Data tersimpan di satu Durable Object berdatabase SQLite.
 
 ## Memasang
 
