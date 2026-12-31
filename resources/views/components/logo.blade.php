@@ -1,0 +1,1 @@
+<div class="logo"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3C9 3 4 9 4 15c0 2 .6 3.600 1.500 5C7 14 11 10 16 8c-4 3-7 7-8.500 12.500C15 22 21 16 21 3z"/></svg>GPA</b><small>Global Papua Abadi</small></div>
